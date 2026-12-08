@@ -140,7 +140,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
  const form=document.getElementById('enquiryForm'); if(!form)return;
  const status=document.getElementById('enqStatus'), btn=document.getElementById('enqBtn');
- const SELLER_EMAIL='dhrisandamedhi37@gmail.com';
+ const SELLER_EMAIL='dhriscorner@gmail.com';
  form.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
@@ -150,7 +150,8 @@ document.getElementById('year').textContent=new Date().getFullYear();
   if(!/^[0-9]{10}$/.test(phone)){status.className='err';status.textContent='Please enter a valid 10-digit WhatsApp number.';return}
   if(form.elements._honey.value)return;
   btn.disabled=true;status.textContent='Sending your enquiry…';
-  let emailed=false;
+  let emailed=true;
+  
   try{
    const res=await fetch('https://formsubmit.co/ajax/'+SELLER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({_subject:"New enquiry from "+name+" - Dhri's Corner",_template:'table',_captcha:'false',
